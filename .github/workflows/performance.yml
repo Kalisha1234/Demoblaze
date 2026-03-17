@@ -31,7 +31,7 @@ jobs:
       - name: Run Baseline Test (50 users)
         run: |
           ./jmeter/bin/jmeter -n \
-          -t Performance_Test.jmx \
+          -t Demoblaze_Performance_Test.jmx \
           -l baseline-results.jtl \
           -Jusers=50 \
           -e -o baseline-report
@@ -39,7 +39,7 @@ jobs:
       - name: Run Load Test (150 users)
         run: |
           ./jmeter/bin/jmeter -n \
-          -t Performance_Test.jmx \
+          -t Demoblaze_Performance_Test.jmx \
           -l load-results.jtl \
           -Jusers=150 \
           -e -o load-report
@@ -47,7 +47,7 @@ jobs:
       - name: Run Peak Load Test (300 users)
         run: |
           ./jmeter/bin/jmeter -n \
-          -t Performance_Test.jmx \
+          -t Demoblaze_Performance_Test.jmx \
           -l peak-results.jtl \
           -Jusers=300 \
           -e -o peak-report
@@ -55,7 +55,7 @@ jobs:
       - name: Run Stress Test (500 users)
         run: |
           ./jmeter/bin/jmeter -n \
-          -t Performance_Test.jmx \
+          -t Demoblaze_Performance_Test.jmx \
           -l stress-results.jtl \
           -Jusers=500 \
           -e -o stress-report
