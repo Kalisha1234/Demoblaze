@@ -1,0 +1,153 @@
+================================================================================
+PERFORMANCE TEST REPORT - DEMOBLAZE APPLICATION
+================================================================================
+
+Report Generated: 2026-03-17 11:57:59
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Baseline Test (50 users):
+  Total Requests: 27,679
+  Error Rate: 40.79%
+  Mean Response Time: 6560 ms
+  Median Response Time: 3353 ms
+  90th Percentile: 29392 ms
+  Throughput: 15.37 req/sec
+
+================================================================================
+DETAILED TEST RESULTS
+================================================================================
+
+--------------------------------------------------------------------------------
+Baseline (50 users)
+--------------------------------------------------------------------------------
+
+Overall Metrics:
+  Total Requests: 27,679
+  Successful Requests: 16,390
+  Failed Requests: 11,289
+  Error Rate: 40.79%
+
+Response Times:
+  Mean: 6560 ms
+  Median: 3353 ms
+  Min: 0 ms
+  Max: 40399 ms
+  90th Percentile: 29392 ms
+  95th Percentile: 31105 ms
+  99th Percentile: 31387 ms
+
+Throughput:
+  Requests/sec: 15.37
+  Received KB/sec: 44.43
+  Sent KB/sec: 3.22
+
+--------------------------------------------------------------------------------
+Medium Load (150 users)
+--------------------------------------------------------------------------------
+
+Overall Metrics:
+  Total Requests: 4,050
+  Failed Requests: 3,144
+  Error Rate: 77.63%
+
+Response Times:
+  Mean: 4872 ms
+  Median: 5004 ms
+  Min: 127 ms
+  Max: 14207 ms
+  90th Percentile: 8613 ms
+  95th Percentile: 10290 ms
+  99th Percentile: 12805 ms
+
+--------------------------------------------------------------------------------
+Peak Load (300 users)
+--------------------------------------------------------------------------------
+
+Overall Metrics:
+  Total Requests: 3,600
+  Failed Requests: 1,200
+  Error Rate: 33.33%
+
+Response Times:
+  Mean: 6453 ms
+  Median: 4980 ms
+  Min: 127 ms
+  Max: 30772 ms
+  90th Percentile: 18815 ms
+  95th Percentile: 22998 ms
+  99th Percentile: 25859 ms
+
+--------------------------------------------------------------------------------
+Stress Test (500 users)
+--------------------------------------------------------------------------------
+
+Overall Metrics:
+  Total Requests: 6,000
+  Failed Requests: 2,077
+  Error Rate: 34.62%
+
+Response Times:
+  Mean: 5753 ms
+  Median: 3588 ms
+  Min: 123 ms
+  Max: 124455 ms
+  90th Percentile: 16633 ms
+  95th Percentile: 23594 ms
+  99th Percentile: 31165 ms
+
+--------------------------------------------------------------------------------
+Endurance Test
+--------------------------------------------------------------------------------
+
+Overall Metrics:
+  Total Requests: 17,617
+  Failed Requests: 8,316
+  Error Rate: 47.20%
+
+Response Times:
+  Mean: 17347 ms
+  Median: 5327 ms
+  Min: 0 ms
+  Max: 160205 ms
+  90th Percentile: 31447 ms
+  95th Percentile: 90970 ms
+  99th Percentile: 135702 ms
+
+================================================================================
+PERFORMANCE GOALS ANALYSIS
+================================================================================
+
+Goal 1: Response Time < 2000ms for critical transactions
+  Status: FAILED
+  Actual Mean: 6560 ms
+
+Goal 2: Throughput > 500 requests/sec
+  Status: FAILED
+  Actual Throughput: 15.37 req/sec
+
+Goal 3: Error Rate < 1%
+  Status: FAILED
+  Actual Error Rate: 40.79%
+
+================================================================================
+KEY FINDINGS & RECOMMENDATIONS
+================================================================================
+
+Critical Issues:
+  • High error rate (40.79%) exceeds acceptable threshold
+  • Mean response time (6560ms) exceeds 2-second target
+  • Throughput (15.37 req/sec) below 500 req/sec target
+
+Recommendations:
+  • Investigate high error rates in transaction flows
+  • Optimize database queries and API response times
+  • Consider implementing caching strategies
+  • Review server resource allocation (CPU, memory)
+  • Implement connection pooling and optimize thread management
+
+================================================================================
+END OF REPORT
+================================================================================
