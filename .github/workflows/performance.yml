@@ -30,66 +30,70 @@ jobs:
 
       - name: Run Baseline Test (50 users)
         run: |
+          mkdir -p reports/baseline
           ./jmeter/bin/jmeter -n \
           -t Demoblaze_Performance_Test.jmx \
-          -l baseline-results.jtl \
+          -l reports/baseline/results.jtl \
           -Jusers=50 \
-          -e -o baseline-report
+          -e -o reports/baseline/html
 
       - name: Run Load Test (150 users)
         run: |
+          mkdir -p reports/load
           ./jmeter/bin/jmeter -n \
           -t Demoblaze_Performance_Test.jmx \
-          -l load-results.jtl \
+          -l reports/load/results.jtl \
           -Jusers=150 \
-          -e -o load-report
+          -e -o reports/load/html
 
       - name: Run Peak Load Test (300 users)
         run: |
+          mkdir -p reports/peak
           ./jmeter/bin/jmeter -n \
           -t Demoblaze_Performance_Test.jmx \
-          -l peak-results.jtl \
+          -l reports/peak/results.jtl \
           -Jusers=300 \
-          -e -o peak-report
+          -e -o reports/peak/html
 
       - name: Run Stress Test (500 users)
         run: |
+          mkdir -p reports/stress
           ./jmeter/bin/jmeter -n \
           -t Demoblaze_Performance_Test.jmx \
-          -l stress-results.jtl \
+          -l reports/stress/results.jtl \
           -Jusers=500 \
-          -e -o stress-report
+          -e -o reports/stress/html
 
       - name: Parse Test Results
         id: parse_results
         run: |
           # Parse baseline results
-          BASELINE_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' baseline-results.jtl)
-          BASELINE_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' baseline-results.jtl)
+          BASELINE_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' reports/baseline/results.jtl)
+          BASELINE_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' reports/baseline/results.jtl)
           BASELINE_ERROR_PCT=$(awk -v errors=$BASELINE_ERRORS -v total=$BASELINE_TOTAL 'BEGIN {printf "%.2f", (errors/total)*100}')
-          BASELINE_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' baseline-results.jtl)
-          BASELINE_P90=$(awk -F',' 'NR>1 {print $2}' baseline-results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
+          BASELINE_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' reports/baseline/results.jtl)
+          BASELINE_P90=$(awk -F',' 'NR>1 {print $2}' reports/baseline/results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
           
           # Parse load results
-          LOAD_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' load-results.jtl)
-          LOAD_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' load-results.jtl)
+          LOAD_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' reports/load/results.jtl)
+          LOAD_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' reports/load/results.jtl)
           LOAD_ERROR_PCT=$(awk -v errors=$LOAD_ERRORS -v total=$LOAD_TOTAL 'BEGIN {printf "%.2f", (errors/total)*100}')
-          LOAD_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' load-results.jtl)
-          LOAD_P90=$(awk -F',' 'NR>1 {print $2}' load-results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
+          LOAD_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' reports/load/results.jtl)
+          LOAD_P90=$(awk -F',' 'NR>1 {print $2}' reports/load/results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
           
           # Parse peak results
-          PEAK_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' peak-results.jtl)
-          PEAK_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' peak-results.jtl)
+          PEAK_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' reports/peak/results.jtl)
+          PEAK_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' reports/peak/results.jtl)
           PEAK_ERROR_PCT=$(awk -v errors=$PEAK_ERRORS -v total=$PEAK_TOTAL 'BEGIN {printf "%.2f", (errors/total)*100}')
-          PEAK_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' peak-results.jtl)
-          PEAK_P90=$(awk -F',' 'NR>1 {print $2}' peak-results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
+          PEAK_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' reports/peak/results.jtl)
+          PEAK_P90=$(awk -F',' 'NR>1 {print $2}' reports/peak/results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
           
           # Parse stress results
-          STRESS_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' stress-results.jtl)
-          STRESS_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' stress-results.jtl)
+          STRESS_TOTAL=$(awk -F',' 'NR>1 {count++} END {print count}' reports/stress/results.jtl)
+          STRESS_ERRORS=$(awk -F',' 'NR>1 && $8=="false" {count++} END {print count+0}' reports/stress/results.jtl)
           STRESS_ERROR_PCT=$(awk -v errors=$STRESS_ERRORS -v total=$STRESS_TOTAL 'BEGIN {printf "%.2f", (errors/total)*100}')
-          STRESS_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' stress-results.jtl)
-          STRESS_P90=$(awk -F',' 'NR>1 {print $2}' stress-results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
+          STRESS_AVG_RT=$(awk -F',' 'NR>1 {sum+=$2; count++} END {printf "%.0f", sum/count}' reports/stress/results.jtl)
+          STRESS_P90=$(awk -F',' 'NR>1 {print $2}' reports/stress/results.jtl | sort -n | awk '{a[NR]=$1} END {print a[int(NR*0.9)]}')
           
           # Determine overall status
           OVERALL_STATUS="PASS"
@@ -350,7 +354,7 @@ jobs:
         with:
           name: jmeter-performance-reports
           path: |
-            baseline-report
-            load-report
-            peak-report
-            stress-report
+            reports/baseline/html
+            reports/load/html
+            reports/peak/html
+            reports/stress/html
